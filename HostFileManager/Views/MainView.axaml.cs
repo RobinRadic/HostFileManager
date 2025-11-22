@@ -1,5 +1,9 @@
 using System.Collections.Specialized;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using HostFileManager.Models;
 using HostFileManager.ViewModels;
@@ -12,7 +16,18 @@ public partial class MainView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
+       
+        // Defer scrolling and selection until after the layout has been updated.
+        Dispatcher.UIThread.Post(() =>
+        {
+            var dataGrid = this.FindControl<DataGrid>("HostEntriesGrid");
+            var bar = dataGrid.GetTemplateChildren().OfType<ScrollBar>().Where(x => x.Name == "PART_VerticalScrollbar").First();
+            bar.AllowAutoHide = false;
+        }, DispatcherPriority.Loaded);
+        
     }
+    
+    
 
     private void OnDataContextChanged(object? sender, System.EventArgs e)
     {
@@ -49,4 +64,5 @@ public partial class MainView : UserControl
             }
         }
     }
+
 }

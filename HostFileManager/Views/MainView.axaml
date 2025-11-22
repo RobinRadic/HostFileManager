@@ -20,8 +20,11 @@
                   AutoGenerateColumns="False"
                   CanUserResizeColumns="True"
                   GridLinesVisibility="All"
+                  VerticalScrollBarVisibility="Visible"
                   BorderThickness="1" BorderBrush="Gray">
+            
             <DataGrid.Columns>
+                
 
                 <DataGridTextColumn Header="#"
                                     Binding="{Binding LineNumber}"

@@ -7,11 +7,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f52e3a14-2c90-43e5-b4b7-d6e74560ebc2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/avalonia.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/avalonia.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HostFileManager/ViewModels/MainViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/ViewModels/MainViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/HostFileManager.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager.sln.DotSettings.user" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/HostFileManager/App.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/App.axaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml.cs" afterDir="false" />
     </list>
@@ -28,9 +26,17 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/182dcb022f3c40d7a5fb07ae7a1beed9b2e200/64/052e1aee/StringBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/29a06d58003e4ddaaa79b0f0fb5e744b64c00/de/356d4568/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/4b0f84c2eaf44825ac4bb3eeb5c2e1a459e00/18/fd697576/DataGrid.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/1edefc737d6d841fe8ded6818ca6b2f86522867bc89937ba54a07e7b7df7de/Layoutable.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2f72d2aeb5216ce2644b1e3c2211da8f14cc577bcc3b9f446d375adef91364f/RangeBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/372788d1ca91331ad4738fc3d2ff6dcd93cf96ae8acf6758492375935fec2da/IReactiveObjectExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3a2dc32e584992fd11eb82d1a1da165d8e52d7c736fb38d90ce2e9de8ff31ab/InputElement.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/5870b23e8f5c079e1ec3c9a7d7e386d9a5248cf45a324cc44d371b4f627d2d8/TemplatedControl.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/777a795cacec1f2da4c694ff23d2d7ad5a2b5a824cb637db97b9d40e85363/Control.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b23cb847f33b753542a42b3f20ac9361fcabd14fd166ec471fe468e3597a9b/Interactive.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d06f96fa1816853b6b141e4e445f8117486b5f410e66dec683383a9bcce758/ReactiveObject.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/da7bce95d5f888176a5f93c8965e402ca33cba794ac7e7aa776363c664488d/ScrollBar.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e49d9521ff091d353928d1c44539ba0a4c93a9ebb2e65190880b4fe5eb8/StyledElement.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" root0="FORCE_HIGHLIGHTING" />
@@ -60,22 +66,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.HostFileManager.Desktop.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "com.android.studio.ml.McpConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.HostFileManager.Desktop.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.android.studio.ml.McpConfigurable&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "JSON"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;JSON&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Project.HostFileManager.Desktop">
     <configuration name="HostFileManager.Desktop" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -133,7 +139,7 @@
       <workItem from="1763814901496" duration="3669000" />
       <workItem from="1763818601111" duration="137000" />
       <workItem from="1763818756372" duration="819000" />
-      <workItem from="1763819604783" duration="5399000" />
+      <workItem from="1763819604783" duration="7686000" />
     </task>
     <servers />
   </component>
@@ -156,6 +162,19 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/HostFileManager/Views/MainView.axaml.cs</url>
+          <line>69</line>
+          <properties documentPath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml.cs" containingFunctionPresentation="Method 'Control_OnLoaded'">
+            <startOffsets>
+              <option value="2375" />
+            </startOffsets>
+            <endOffsets>
+              <option value="2382" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
