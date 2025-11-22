@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using HostFileManager.Models;
 
 namespace HostFileManager.Services;
@@ -22,36 +23,69 @@ public class HostFileService
 
         for (int i = 0; i < lines.Length; i++)
         {
-            var line = lines[i].Trim();
-            if (string.IsNullOrWhiteSpace(line)) continue;
+            var line = lines[i];
 
-            bool isActive = !line.StartsWith("#");
-            
-            // Remove comment hash for parsing if it exists
-            var parseableLine = line.TrimStart('#', ' ').Trim();
-            
-            // Split by whitespace (tabs or spaces)
-            var parts = parseableLine.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-
-            if (parts.Length >= 2)
+            if (string.IsNullOrWhiteSpace(line))
             {
                 entries.Add(new HostEntry
                 {
-                    LineNumber = i + 1,
-                    IsActive = isActive,
-                    IpAddress = parts[0], // First part is IP
-                    HostNames = string.Join(" ", parts.Skip(1)) // Rest are hosts
+                    LineNumber = i + 1, 
+                    IsBlank = true
                 });
+                continue;
             }
+
+            var trimmedLine = line.Trim();
+            var entry = new HostEntry
+            {
+                LineNumber = i + 1,
+                IsActive = !trimmedLine.StartsWith("#")
+            };
+
+            var parseableLine = trimmedLine.TrimStart('#').Trim();
+
+            string contentPart;
+            string commentPart = string.Empty;
+
+            int commentIndex = parseableLine.IndexOf('#');
+            if (commentIndex != -1)
+            {
+                contentPart = parseableLine.Substring(0, commentIndex).Trim();
+                commentPart = parseableLine.Substring(commentIndex + 1).Trim();
+            }
+            else
+            {
+                contentPart = parseableLine;
+            }
+
+            var parts = contentPart.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length > 0 && IPAddress.TryParse(parts[0], out _))
+            {
+                entry.IpAddress = parts[0];
+                if (parts.Length > 1)
+                {
+                    entry.HostNames = string.Join(" ", parts.Skip(1));
+                }
+                entry.Comment = commentPart;
+            }
+            else
+            {
+                // Not a valid host entry, treat the whole line as a comment (if it's not blank)
+                entry.IsActive = false;
+                entry.Comment = parseableLine;
+            }
+            
+            entries.Add(entry);
         }
         return entries;
     }
+    
     public string GenerateHostFileContent(IEnumerable<HostEntry> entries)
     {
         var sb = new System.Text.StringBuilder();
         
         // Add header
-        sb.AppendLine($"# Modified by HostFileManager at {DateTime.Now}");
 
         foreach (var entry in entries)
         {
@@ -65,6 +99,6 @@ public class HostFileService
     {
         var content = GenerateHostFileContent(entries);
         // Write the string to the file
-        File.WriteAllText(_path, content);
+        //File.WriteAllText(_path, content);
     }
 }

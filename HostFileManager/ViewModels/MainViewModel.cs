@@ -1,5 +1,8 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Reactive;
+using System.Reactive.Linq;
 using HostFileManager.Models;
 using HostFileManager.Services;
 using HostFileManager.Views;
@@ -10,38 +13,40 @@ namespace HostFileManager.ViewModels;
 public class MainViewModel : ViewModelBase
 {
     private readonly HostFileService _service;
+    private HostEntry? _selectedHostEntry;
 
-    // The collection bound to the DataGrid
     public ObservableCollection<HostEntry> HostEntries { get; } = new();
 
-    // Commands for buttons
+    public IEnumerable<HostEntry> VisibleHostEntries => HostEntries.Where(e => !e.IsBlank);
+
+    public HostEntry? SelectedHostEntry
+    {
+        get => _selectedHostEntry;
+        set => this.RaiseAndSetIfChanged(ref _selectedHostEntry, value);
+    }
+
     public ReactiveCommand<Unit, Unit> SaveCommand { get; }
     public ReactiveCommand<Unit, Unit> AddCommand { get; }
+    public ReactiveCommand<Unit, Unit> RemoveCommand { get; }
     public ReactiveCommand<Unit, Unit> PreviewCommand { get; }
 
     public MainViewModel()
     {
         _service = new HostFileService();
-
-        // Load data immediately
         LoadData();
 
-        // Initialize commands
         SaveCommand = ReactiveCommand.Create(SaveData);
         AddCommand = ReactiveCommand.Create(AddRow);
+        var canRemove = this.WhenAnyValue(x => x.SelectedHostEntry).Select(x => x != null);
+        RemoveCommand = ReactiveCommand.Create(RemoveRow, canRemove);
         PreviewCommand = ReactiveCommand.Create(ShowPreview);
     }
 
     private void ShowPreview()
     {
-        // 1. Generate the text using the refactored service
         string content = _service.GenerateHostFileContent(HostEntries);
-        // 2. Create the ViewModel
         var previewVm = new PreviewWindowViewModel(content);
-
-        // 3. Create the window, passing the ViewModel
         var previewWindow = new PreviewWindow(previewVm);
-
         previewWindow.Show();
     }
 
@@ -53,17 +58,34 @@ public class MainViewModel : ViewModelBase
         {
             HostEntries.Add(item);
         }
+        UpdateList();
+    }
+
+    public void UpdateList()
+    {
+        this.RaisePropertyChanged(nameof(VisibleHostEntries));
     }
 
     private void AddRow()
     {
-        HostEntries.Add(new HostEntry
+        var newEntry = new HostEntry
         {
             LineNumber = HostEntries.Count + 1,
             IsActive = true,
             IpAddress = "127.0.0.1",
             HostNames = "new-entry.local"
-        });
+        };
+        HostEntries.Add(newEntry);
+    }
+
+    private void RemoveRow()
+    {
+        if (SelectedHostEntry != null)
+        {
+            HostEntries.Remove(SelectedHostEntry);
+            // this.RaisePropertyChanged(nameof(VisibleHostEntries));
+            UpdateList();
+        }
     }
 
     private void SaveData()
@@ -71,11 +93,9 @@ public class MainViewModel : ViewModelBase
         try
         {
             _service.SaveHosts(HostEntries);
-            // In a real app, you would show a "Success" dialog here
         }
         catch (System.UnauthorizedAccessException)
         {
-            // In a real app, show a "Run as Admin" error dialog here
             System.Diagnostics.Debug.WriteLine("Error: Access Denied. Run as Administrator.");
         }
     }

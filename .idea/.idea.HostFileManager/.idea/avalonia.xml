@@ -7,6 +7,7 @@
         <entry key="HostFileManager/PreviewWindow.axaml" value="HostFileManager.Desktop/HostFileManager.Desktop.csproj" />
         <entry key="HostFileManager/Views/MainView.axaml" value="HostFileManager.Desktop/HostFileManager.Desktop.csproj" />
         <entry key="HostFileManager/Views/MainWindow.axaml" value="HostFileManager.Desktop/HostFileManager.Desktop.csproj" />
+        <entry key="HostFileManager/Views/PreviewWindow.axaml" value="HostFileManager.Desktop/HostFileManager.Desktop.csproj" />
       </map>
     </option>
   </component>
