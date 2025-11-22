@@ -1,4 +1,6 @@
-# GEMINI.md
+# HostFileManager
+
+![https://i.imgur.com/qEw6174.png](https://i.imgur.com/qEw6174.png)
 
 ## Project Overview
 
