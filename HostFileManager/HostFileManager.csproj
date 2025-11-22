@@ -22,4 +22,11 @@
         </PackageReference>
         <PackageReference Include="Avalonia.ReactiveUI"/>
     </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Views\PreviewWindow.axaml.cs">
+        <DependentUpon>PreviewWindow.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+    </ItemGroup>
 </Project>

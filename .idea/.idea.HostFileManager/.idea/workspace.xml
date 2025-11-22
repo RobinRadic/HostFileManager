@@ -7,10 +7,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f52e3a14-2c90-43e5-b4b7-d6e74560ebc2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/HostFileManager/ViewModels/PreviewWindowViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/HostFileManager/Views/PreviewWindow.axaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/HostFileManager/Views/PreviewWindow.axaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/avalonia.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/avalonia.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.HostFileManager/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Directory.Packages.props" beforeDir="false" afterPath="$PROJECT_DIR$/Directory.Packages.props" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/HostFileManager/HostFileManager.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/HostFileManager.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/HostFileManager/ViewModels/MainViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/ViewModels/MainViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/HostFileManager/Views/MainView.axaml" afterDir="false" />
     </list>
@@ -19,12 +23,17 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/HostFileManager/Models/HostEntry.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/HostFileManager/Services/HostFileService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/HostFileManager/ViewModels/PreviewWindowViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/HostFileManager/Views/PreviewWindow.axaml.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 3
@@ -42,11 +51,13 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    ".NET Project.HostFileManager.Desktop.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master"
+    "git-widget-placeholder": "master",
+    "settings.editor.selected.configurable": "CSharpOtherInlayHintsOptions"
   }
 }]]></component>
   <component name="RunManager" selected=".NET Project.HostFileManager.Desktop">
@@ -103,7 +114,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1763814898451</updated>
-      <workItem from="1763814901496" duration="616000" />
+      <workItem from="1763814901496" duration="2610000" />
     </task>
     <servers />
   </component>
@@ -128,5 +139,9 @@
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

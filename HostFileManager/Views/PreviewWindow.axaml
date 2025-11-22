@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:HostFileManager.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        Width="500" Height="600"
+        x:Class="HostFileManager.Views.PreviewWindow"
+        x:DataType="vm:PreviewWindowViewModel"
+        Title="Host File Preview">
+    
+    <Grid Margin="10">
+        <TextBox Text="{Binding FileContent, Mode=OneWay}" 
+                 IsReadOnly="True" 
+                 AcceptsReturn="True" 
+                 TextWrapping="Wrap"
+                 FontFamily="Courier New, Monospace"/>
+    </Grid>
+</Window>

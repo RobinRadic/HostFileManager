@@ -2,12 +2,14 @@
 using System.Reactive;
 using HostFileManager.Models;
 using HostFileManager.Services;
+using HostFileManager.Views;
 using ReactiveUI;
 
 namespace HostFileManager.ViewModels;
 
 public class MainViewModel : ViewModelBase
-{private readonly HostFileService _service;
+{
+    private readonly HostFileService _service;
 
     // The collection bound to the DataGrid
     public ObservableCollection<HostEntry> HostEntries { get; } = new();
@@ -15,6 +17,7 @@ public class MainViewModel : ViewModelBase
     // Commands for buttons
     public ReactiveCommand<Unit, Unit> SaveCommand { get; }
     public ReactiveCommand<Unit, Unit> AddCommand { get; }
+    public ReactiveCommand<Unit, Unit> PreviewCommand { get; }
 
     public MainViewModel()
     {
@@ -26,6 +29,20 @@ public class MainViewModel : ViewModelBase
         // Initialize commands
         SaveCommand = ReactiveCommand.Create(SaveData);
         AddCommand = ReactiveCommand.Create(AddRow);
+        PreviewCommand = ReactiveCommand.Create(ShowPreview);
+    }
+
+    private void ShowPreview()
+    {
+        // 1. Generate the text using the refactored service
+        string content = _service.GenerateHostFileContent(HostEntries);
+        // 2. Create the ViewModel
+        var previewVm = new PreviewWindowViewModel(content);
+
+        // 3. Create the window, passing the ViewModel
+        var previewWindow = new PreviewWindow(previewVm);
+
+        previewWindow.Show();
     }
 
     private void LoadData()
@@ -51,7 +68,7 @@ public class MainViewModel : ViewModelBase
 
     private void SaveData()
     {
-        try 
+        try
         {
             _service.SaveHosts(HostEntries);
             // In a real app, you would show a "Success" dialog here

@@ -46,20 +46,25 @@ public class HostFileService
         }
         return entries;
     }
-
-    public void SaveHosts(IEnumerable<HostEntry> entries)
+    public string GenerateHostFileContent(IEnumerable<HostEntry> entries)
     {
-        var linesToSave = new List<string>();
+        var sb = new System.Text.StringBuilder();
         
-        // Add a header so we know this app modified it
-        linesToSave.Add($"# Modified by HostFileManager at {DateTime.Now}");
+        // Add header
+        sb.AppendLine($"# Modified by HostFileManager at {DateTime.Now}");
 
         foreach (var entry in entries)
         {
-            linesToSave.Add(entry.ToString());
+            sb.AppendLine(entry.ToString());
         }
 
-        // This will throw an UnauthorizedAccessException if not running as Admin
-        File.WriteAllLines(_path, linesToSave);
+        return sb.ToString();
+    }
+
+    public void SaveHosts(IEnumerable<HostEntry> entries)
+    {
+        var content = GenerateHostFileContent(entries);
+        // Write the string to the file
+        File.WriteAllText(_path, content);
     }
 }
