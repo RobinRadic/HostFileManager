@@ -22,8 +22,4 @@
         </PackageReference>
         <PackageReference Include="Avalonia.ReactiveUI"/>
     </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Services\" />
-    </ItemGroup>
 </Project>
